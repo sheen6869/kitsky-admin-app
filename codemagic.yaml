@@ -1,0 +1,18 @@
+# KitSky Admin — Codemagic cloud build (debug APK)
+# Flutter WebView wrapper for https://kitsky.xyz/teacher-test/admin.html
+# Debug APK: installs directly on the phone, no Play Store signing needed.
+workflows:
+  kitsky-admin-android-debug:
+    name: KitSky Admin Android (debug APK)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      flutter: stable
+      java: 17
+    scripts:
+      - name: Build debug APK
+        script: |
+          flutter pub get
+          flutter build apk --debug --split-per-abi --build-name=1.0.0 --build-number=1
+    artifacts:
+      - build/app/outputs/flutter-apk/app-arm64-v8a-debug.apk
